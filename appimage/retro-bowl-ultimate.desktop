@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Retro Bowl Ultimate
+Exec=AppRun
+Icon=retro-bowl-ultimate
+Categories=Game;
+Terminal=false

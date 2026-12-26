@@ -6,6 +6,18 @@ This repo has no game files. The installer downloads them from the mod's own rep
 
 ## Install
 
+### AppImage
+
+1. In Desktop Mode, download `Retro_Bowl_Ultimate-x86_64.AppImage` from [Releases](../../releases/latest) and move it somewhere permanent.
+2. Right-click it > **Properties > Permissions** and allow it to run as a program.
+3. In Steam, use **Games > Add a Non-Steam Game > Browse** and pick the file.
+
+The first launch downloads the game (about 75 MB). After that it plays offline, and when you're online it fetches new versions of the mod in the background for the next launch.
+
+To build it yourself, run `appimage/build.sh`.
+
+### Script
+
 In Desktop Mode, download `install-retro-bowl.sh`, open Konsole and run:
 
 ```
@@ -16,13 +28,15 @@ If the game doesn't appear in Steam, use **Games > Add a Non-Steam Game** and ti
 
 ## Update
 
-Run the same command again. Saves are kept.
+The AppImage updates the mod by itself. For the script, run the same command again. Saves are kept, and both versions share them.
 
 ## Uninstall
 
 ```
 bash ~/Downloads/install-retro-bowl.sh --uninstall
 ```
+
+For the AppImage, delete the file and `~/.local/share/retro-bowl-ultimate-appimage`.
 
 Saves stay in `~/.config/retro-bowl-ultimate`.
 

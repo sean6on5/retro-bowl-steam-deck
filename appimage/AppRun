@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Steam injects its own libraries into shortcuts, which can break Electron.
+unset LD_PRELOAD LD_LIBRARY_PATH ELECTRON_RUN_AS_NODE
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+flags=(--ozone-platform=x11)
+# Keep the browser sandbox wherever the system allows it.
+if unshare -Ur true 2>/dev/null; then flags+=(--disable-setuid-sandbox); else flags+=(--no-sandbox); fi
+exec "$here/runtime/electron" "${flags[@]}" "$@"
